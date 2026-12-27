@@ -9,7 +9,7 @@ const app = express();
 app.set('trust proxy', 1);
 
 app.use(cors());
-app.use(express.json({ limit: '200kb' }));
+app.use(express.json({ limit: '6mb' }));
 
 const chatLimiter = rateLimit({
     windowMs: 60 * 1000,
@@ -96,10 +96,10 @@ console.log('Client ready in', Date.now() - startTime, 'ms');
                 content: [{ type: 'text', text: item.text }]
             }));
 
-        steps.push({
+                steps.push({
             type: 'user_input',
             content: [{ type: 'text', text: message }]
-        }); 
+        });
 const response = await ai.interactions.create({
          model: 'gemini-3.5-flash-lite',
         system_instruction: SYSTEM_INSTRUCTION,
@@ -151,10 +151,16 @@ app.post('/api/chat-stream', async (req, res) => {
                 content: [{ type: 'text', text: item.text }]
             }));
 
-        steps.push({
-            type: 'user_input',
-            content: [{ type: 'text', text: message }]
-        });
+               const content = [{ type: 'text', text: message }];
+
+        const image = req.body?.image;
+                console.log('Image received:', image ? image.data?.length : 'NO');
+        if (image && typeof image.data === 'string' &&
+            ['image/jpeg', 'image/png', 'image/webp'].includes(image.mimeType)) {
+            content.push({ type: 'image', data: image.data, mime_type: image.mimeType });
+        }
+
+        steps.push({ type: 'user_input', content });
 
         const stream = await ai.interactions.create({
             model: 'gemini-3.5-flash-lite',
