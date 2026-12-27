@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JENZEO — Intelligence Beyond Limits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-symbol">J</div>
+        <span>JENZEO</span>
+      </div>
+
+      <button class="new-chat" id="newChat">
+        <span>＋</span> New chat
+      </button>
+
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active">✧ <span>Chat</span></button>
+      <button class="side-link" id="exploreButton">⌘ <span>Explore</span></button>
+
+      <div class="history-heading">RECENT CHATS</div>
+      <div id="chatHistory" class="chat-history">
+        <p class="empty-history">Your conversations will appear here.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-avatar">E</div>
+        <div class="user-info">
+          <strong>Guest User</strong>
+          <small>Free workspace</small>
+        </div>
+        <span class="settings-icon">⚙</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton">☰</button>
+        <span class="model-name">JENZEO <span class="model-tag">PREVIEW</span></span>
+        <button class="top-action" id="clearButton">New session ↗</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+
+        <div class="welcome" id="welcome">
+          <div class="orb">
+            <div class="orb-core"></div>
+          </div>
+
+          <p class="eyebrow">YOUR INTELLIGENCE PARTNER</p>
+          <h1>Think beyond.<br><span>Create without limits.</span></h1>
+          <p class="welcome-text">
+            Welcome to JENZEO. A new space for ideas, discovery and creation.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain artificial intelligence in simple words.">
+              <span>✧</span>
+              <strong>Learn something</strong>
+              <small>Explore a new topic</small>
+            </button>
+
+            <button class="suggestion" data-prompt="Help me brainstorm a creative business idea.">
+              <span>◈</span>
+              <strong>Brainstorm ideas</strong>
+              <small>Turn thoughts into plans</small>
+            </button>
+
+            <button class="suggestion" data-prompt="Help me write clean HTML and CSS for a website.">
+              <span>⌘</span>
+              <strong>Write code</strong>
+              <small>Build something new</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea
+            id="userInput"
+            placeholder="Ask JENZEO anything..."
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+
+          <div class="composer-bottom">
+            <div class="composer-tools">
+              <span class="tool-hint">JENZEO Preview</span>
+            </div>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+          </div>
+        </form>
+
+        <p class="disclaimer">
+          JENZEO Preview can make mistakes. Always verify important information.
+        </p>
+      </footer>
+    </main>
+
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
