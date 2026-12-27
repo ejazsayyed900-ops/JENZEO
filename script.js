@@ -238,7 +238,10 @@ async function sendMessage(text) {
     currentChatTitle = cleanText.slice(0, 35);
   }
 
-  addMessage(cleanText, "user");
+    const image = selectedImage;
+  selectedImage = null;
+  photoButton.textContent = "📷";
+  addMessage(image ? "📷 " + cleanText : cleanText, "user");
 
   userInput.value = "";
   userInput.style.height = "30px";
@@ -261,7 +264,8 @@ async function sendMessage(text) {
       },
       body: JSON.stringify({
         message: cleanText,
-        history: conversationHistory
+        history: conversationHistory,
+        image: image
       }),
       signal: currentController.signal
     });
@@ -382,3 +386,47 @@ document.getElementById("exploreButton").addEventListener("click", () => {
   alert("JENZEO Explore is planned for a future version.");
 });
 renderChatList();
+
+// Photo attach
+let selectedImage = null;
+
+const photoInput = document.createElement("input");
+photoInput.type = "file";
+photoInput.accept = "image/*";
+photoInput.hidden = true;
+
+const photoButton = document.createElement("button");
+photoButton.type = "button";
+photoButton.textContent = "📷";
+photoButton.title = "Add photo";
+photoButton.style.cssText = "background:none;border:none;font-size:20px;cursor:pointer;";
+photoButton.addEventListener("click", () => photoInput.click());
+sendButton.before(photoButton, photoInput);
+
+photoInput.addEventListener("change", async () => {
+  const file = photoInput.files[0];
+  if (!file) return;
+
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+    selectedImage = {
+      mimeType: "image/jpeg",
+      data: canvas.toDataURL("image/jpeg", 0.85).split(",")[1]
+    };
+    photoButton.textContent = "✅";
+  } catch (error) {
+    alert("Ye photo load nahi hui.");
+  }
+
+  photoInput.value = "";
+});s
